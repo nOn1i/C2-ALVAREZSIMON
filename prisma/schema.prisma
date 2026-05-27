@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Evento {
+  id            Int           @id @default(autoincrement())
+  titulo        String
+  descripcion   String        @db.Text
+  fecha         DateTime
+  ubicacion     String
+  cupos         Int
+  imagen        String?
+  valor         String?
+  inscripciones Inscripcion[]
+}
+
+model Inscripcion {
+  id       Int    @id @default(autoincrement())
+  nombre   String
+  email    String
+  rut      String
+  eventoId Int
+  evento   Evento @relation(fields: [eventoId], references: [id])
+}
